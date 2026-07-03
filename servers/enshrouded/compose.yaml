@@ -7,7 +7,6 @@ services:
       dockerfile: Dockerfile
       args:
         - BASE_IMAGE=${REPO_NAME}/${BASE_IMAGE}
-        - SERVER_NAME=${SERVER_NAME}
       tags:
         - ${REPO_NAME}/enshrouded:latest
         - ${REPO_NAME}/enshrouded:${VERSION_TAG}
@@ -17,5 +16,5 @@ services:
       - "${SERVER_PORT}:${SERVER_PORT}/udp"
       - "${SERVER_PORT}:${SERVER_PORT}/tcp"
     volumes:
-      - ${LOCAL_MOUNT_PATH}/${CONTAINER_NAME}:/home/enshrouded/share/
+      - ${HOST_MOUNT_PATH}/${CONTAINER_NAME}:${BASE_SHARE}
     restart: unless-stopped

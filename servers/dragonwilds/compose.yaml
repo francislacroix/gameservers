@@ -21,6 +21,6 @@ services:
       - "${PORT_RANGE}:${PORT_RANGE}/udp"
       - "${PORT_RANGE}:${PORT_RANGE}/tcp"
     volumes:
-      - ${LOCAL_MOUNT_PATH}/${CONTAINER_NAME}:/opt/dragonwildsserver/RSDragonwilds/Saved
+      - ${HOST_MOUNT_PATH}/${CONTAINER_NAME}:/opt/dragonwildsserver/RSDragonwilds/Saved
     restart: unless-stopped
 

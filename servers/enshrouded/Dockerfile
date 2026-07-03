@@ -2,15 +2,16 @@ ARG BASE_IMAGE=wine:latest
 
 FROM $BASE_IMAGE
 
-ARG SERVER_NAME="Enshrouded Server"
-ARG SAVE_DIRECTORY="/home/enshrouded/share/save"
-ARG LOG_DIRECTORY="/home/enshrouded/share/logs"
+ARG BASE_SHARE="~/share/"
+ARG SAVE_DIRECTORY="${BASE_SHARE}/save"
+ARG LOG_DIRECTORY="${BASE_SHARE}/logs"
 ARG SERVER_PORT="15637"
+ARG SLOT_COUNT="16"
 
-ENV SERVER_NAME=${SERVER_NAME}
 ENV SAVE_DIRECTORY=${SAVE_DIRECTORY}
 ENV LOG_DIRECTORY=${LOG_DIRECTORY}
 ENV SERVER_PORT=${SERVER_PORT}
+ENV SLOT_COUNT=${SLOT_COUNT}
 
 # Create a directory for the server
 RUN mkdir -p /opt/enshrouded
@@ -30,21 +31,18 @@ RUN steamcmd +@sSteamCmdForcePlatformType windows +force_install_dir /opt/enshro
 # Set the working directory
 WORKDIR /opt/enshrouded
 
-# Update the settings in /opt/enshrouded/enshrouded_server.json
-RUN sed -i 's|"name": ".*"|"name": "\$SERVER_NAME"|g' /opt/enshrouded/enshrouded_server.json \
-    && sed -i 's|"saveDirectory": ".*"|"saveDirectory": "\$SAVE_DIRECTORY"|g' /opt/enshrouded/enshrouded_server.json \
-    && sed -i 's|"logDirectory": ".*"|"logDirectory": "\$LOG_DIRECTORY"|g' /opt/enshrouded/enshrouded_server.json \
-    && sed -i 's|"queryPort": ".*"|"queryPort": "\$SERVER_PORT"|g' /opt/enshrouded/enshrouded_server.json
-
 # Create the shared folder
-RUN mkdir -p /home/enshrouded/share/save && mkdir -p /home/enshrouded/share/logs
+RUN mkdir -p ~/${SAVE_DIRECTORY} && mkdir -p ~/${LOG_DIRECTORY}
 
 # Set the volume for saved content for persistent storage
-VOLUME ["/home/enshrouded/share/"]
+VOLUME ["${BASE_SHARE}"]
+
+# Copy the entrypoint script
+COPY entrypoint.sh entrypoint.sh
+RUN chmod +x entrypoint.sh
 
 # Expose the ports (N and N+1 are used for the server)
 EXPOSE ${SERVER_PORT}
 
 # Run the Enshrouded server
-ENTRYPOINT ["wine"]
-CMD ["/opt/enshrouded/enshrouded_server.exe"]
+ENTRYPOINT ["./entrypoint.sh"]
