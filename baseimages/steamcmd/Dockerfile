@@ -28,6 +28,5 @@ RUN ln -s /usr/games/steamcmd /usr/bin/steamcmd
 RUN steamcmd +quit && rm -rf /root/.local/share/Steam/appcache/appinfo.vdf
 
 # Set default command
-# ENTRYPOINT ["steamcmd"]
-# CMD ["+help", "+quit"]
-ENTRYPOINT ["bash", "-c", "sleep 300"]
+ENTRYPOINT ["steamcmd"]
+CMD ["+help", "+quit"]
