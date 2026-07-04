@@ -25,13 +25,14 @@ MODIFIER_PORTALS="${MODIFIER_PORTALS:-}"
 
 # Build modifier arguments only for non-empty MODIFIER_* values
 modifier_args=""
+
 for modifier_var in ${!MODIFIER_@}; do
   modifier_value="${!modifier_var}"
+
   if [ -n "$modifier_value" ]; then
     modifier_name="${modifier_var#MODIFIER_}"
     modifier_name="$(echo "$modifier_name" | tr '[:upper:]' '[:lower:]' | tr '_' '-')"
-    modifier_args="$modifier_args \\
-  -modifier $modifier_name $modifier_value"
+    modifier_args="$modifier_args -modifier $modifier_name $modifier_value"
   fi
 done
 
@@ -49,7 +50,8 @@ else
   -password \"$SERVER_PASSWORD\" \
   -public $SERVER_PUBLIC \
   $SERVER_CROSSPLAY \
-  $modifier_args|g" start_server.sh
+  $modifier_args|g" \
+  start_server.sh
 fi
 
 # Launch the server
