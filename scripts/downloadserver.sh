@@ -1,4 +1,8 @@
 #!/bin/bash
+set -e
+
+# Download the servers.json file from the GitHub repository
+curl -O https://raw.githubusercontent.com/francislacroix/gameservers/refs/heads/main/servers/servers.json
 
 # Prepare a named parameter for the server type
 servertype=""
@@ -18,14 +22,32 @@ if [[ -z "$servertype" ]]; then
     exit 1
 fi
 
+# Find the server entry in servers.json and extract the files list
+mapfile -t server_files < <(
+    jq -r --arg target "$servertype" '.[] | select(.server == $target) | .files[]' servers.json
+)
+
+if [[ ${#server_files[@]} -eq 0 ]]; then
+    echo "Error: Server type '$servertype' not found in servers.json or no files were listed." >&2
+    exit 1
+fi
+
 # Create a directory for the server type if it doesn't exist
-mkdir -p servers/$servertype
-cd servers/$servertype
+mkdir -p "servers/$servertype"
+cd "servers/$servertype"
 
-# Download the necessary files for the specified server type
-curl -O https://raw.githubusercontent.com/francislacroix/gameservers/refs/heads/main/servers/$servertype/.env.sample
-curl -O https://raw.githubusercontent.com/francislacroix/gameservers/refs/heads/main/servers/$servertype/Dockerfile
-curl -O https://raw.githubusercontent.com/francislacroix/gameservers/refs/heads/main/servers/$servertype/compose.yaml
+# Download each file listed for the selected server type
+filestoignore=("Dockerfile" "entrypoint.sh")
 
-# Rename the downloaded .env.sample file to .env
-mv ./.env.sample ./.env
+for file_url in "${server_files[@]}"; do
+    filename=$(basename "$file_url")
+    
+    if [[ ! " ${filestoignore[@]} " =~ " ${filename} " ]]; then
+        curl -fsSL -O "$file_url"
+    fi
+done
+
+# Copy the downloaded .env.sample file to .env
+if [[ -f ./.env.sample ]]; then
+    cp ./.env.sample ./.env
+fi
