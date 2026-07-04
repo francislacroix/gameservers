@@ -39,7 +39,11 @@ VOLUME ["${BASE_SHARE}"]
 
 # Copy the entrypoint script
 COPY entrypoint.sh entrypoint.sh
+
+# Make the entrypoint script executable
+USER root
 RUN chmod +x entrypoint.sh
+USER enshrouded
 
 # Expose the ports (N and N+1 are used for the server)
 EXPOSE ${SERVER_PORT}
