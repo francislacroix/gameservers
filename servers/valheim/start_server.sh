@@ -11,8 +11,8 @@ fi
 
 # Check if SAVE_DIRECTORY is set in the .env file, if not, set it to a default value
 if [ -z "$SAVE_DIRECTORY" ]; then
-  echo "Warning: SAVE_DIRECTORY is not set in the .env file. Using default value: ~/.config/unity3d/IronGate/Valheim"
-  SAVE_DIRECTORY="~/.config/unity3d/IronGate/Valheim"
+  echo "Warning: SAVE_DIRECTORY is not set in the .env file. Using default value: /home/valheim/.config/unity3d/IronGate/Valheim"
+  SAVE_DIRECTORY="/home/valheim/.config/unity3d/IronGate/Valheim"
 fi
 
 # Pull the specified image from the registry
