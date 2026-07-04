@@ -1,0 +1,27 @@
+[
+  {
+    "server": "dragonwilds",
+    "files": [
+      "https://raw.githubusercontent.com/francislacroix/gameservers/main/servers/dragonwilds/.env.sample",
+      "https://raw.githubusercontent.com/francislacroix/gameservers/main/servers/dragonwilds/Dockerfile",
+      "https://raw.githubusercontent.com/francislacroix/gameservers/main/servers/dragonwilds/compose.yaml"
+    ]
+  },
+  {
+    "server": "enshrouded",
+    "files": [
+      "https://raw.githubusercontent.com/francislacroix/gameservers/main/servers/enshrouded/.env.sample",
+      "https://raw.githubusercontent.com/francislacroix/gameservers/main/servers/enshrouded/Dockerfile",
+      "https://raw.githubusercontent.com/francislacroix/gameservers/main/servers/enshrouded/compose.yaml",
+      "https://raw.githubusercontent.com/francislacroix/gameservers/main/servers/enshrouded/entrypoint.sh"
+    ]
+  },
+  {
+    "server": "valheim",
+    "files": [
+      "https://raw.githubusercontent.com/francislacroix/gameservers/main/servers/valheim/.env.sample",
+      "https://raw.githubusercontent.com/francislacroix/gameservers/main/servers/valheim/Dockerfile",
+      "https://raw.githubusercontent.com/francislacroix/gameservers/main/servers/valheim/compose.yaml"
+    ]
+  }
+]
