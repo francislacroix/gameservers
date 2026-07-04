@@ -15,6 +15,9 @@ if [ -z "$SAVE_DIRECTORY" ]; then
   SAVE_DIRECTORY="/home/valheim/.config/unity3d/IronGate/Valheim"
 fi
 
+# Create the mount point directory if it doesn't exist
+mkdir -p "$HOST_MOUNT_PATH/$CONTAINER_NAME"
+
 # Pull the specified image from the registry
 docker pull $CONTAINER_IMAGE
 
@@ -24,4 +27,5 @@ docker run -d \
        -p $PORT_RANGE:$PORT_RANGE/udp \
        -v $HOST_MOUNT_PATH/$CONTAINER_NAME:$SAVE_DIRECTORY \
        --env-file .env \
+       --restart unless-stopped \
        $CONTAINER_IMAGE
