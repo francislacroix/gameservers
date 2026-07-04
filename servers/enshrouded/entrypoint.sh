@@ -4,17 +4,35 @@ set -e
 # Set the path to the configuration file
 CONFIG_PATH="/opt/enshrouded/enshrouded_server.json"
 
-# Apply defaults for any unset environment variables
+#Confirm mandatory environment variables are set
+if [ -z "$ADMIN_PASSWORD" ]; then
+  echo "Error: ADMIN_PASSWORD is not set."
+  exit 1
+fi
+
+if [ -z "$FRIEND_PASSWORD" ]; then
+  echo "Error: FRIEND_PASSWORD is not set."
+  exit 1
+fi
+
+if [ -z "$GUEST_PASSWORD" ]; then
+  echo "Error: GUEST_PASSWORD is not set."
+  exit 1
+fi
+
+if [ -z "$VISITOR_PASSWORD" ]; then
+  echo "Error: VISITOR_PASSWORD is not set."
+  exit 1
+fi
+
+# Apply defaults for any unset or empty optional environment variables
 SERVER_NAME="${SERVER_NAME:-Enshrouded Server}"
 SAVE_DIRECTORY="${SAVE_DIRECTORY:-./savegame}"
 LOG_DIRECTORY="${LOG_DIRECTORY:-./logs}"
 SERVER_IP="${SERVER_IP:-0.0.0.0}"
 SERVER_PORT="${SERVER_PORT:-15637}"
 SLOT_COUNT="${SLOT_COUNT:-16}"
-ADMIN_PASSWORD="${ADMIN_PASSWORD:-}"
-FRIEND_PASSWORD="${FRIEND_PASSWORD:-}"
-GUEST_PASSWORD="${GUEST_PASSWORD:-}"
-VISITOR_PASSWORD="${VISITOR_PASSWORD:-}"
+
 
 # Write the config file
 cat > "$CONFIG_PATH" <<EOF
