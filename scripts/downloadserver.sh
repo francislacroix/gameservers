@@ -2,7 +2,7 @@
 set -e
 
 # Download the servers.json file from the GitHub repository
-curl -O https://raw.githubusercontent.com/francislacroix/gameservers/refs/heads/main/servers/servers.json
+curl -fsSL -O https://raw.githubusercontent.com/francislacroix/gameservers/refs/heads/main/servers/servers.json
 
 # Prepare a named parameter for the server type
 servertype=""
@@ -41,7 +41,7 @@ filestoignore=("Dockerfile" "entrypoint.sh")
 
 for file_url in "${server_files[@]}"; do
     filename=$(basename "$file_url")
-    
+
     if [[ ! " ${filestoignore[@]} " =~ " ${filename} " ]]; then
         curl -fsSL -O "$file_url"
     fi
