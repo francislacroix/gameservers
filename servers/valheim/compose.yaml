@@ -7,7 +7,7 @@ services:
       dockerfile: Dockerfile
       args:
         - BASE_IMAGE=${REPO_NAME}/${BASE_IMAGE}
-        - SERVER_NAME=${SERVER_NAME}
+        - SERVER_PORT_RANGE=${SERVER_PORT_RANGE}
       tags:
         - ${REPO_NAME}/valheim:latest
         - ${REPO_NAME}/valheim:${VERSION_TAG}
