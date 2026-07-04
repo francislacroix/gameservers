@@ -24,9 +24,16 @@ fi
 # Create the mount point directories if they don't exist. Use the last portion of SAVE_DIRECTORY and LOG_DIRECTORY as the directory names.
 HOST_SAVE_DIRECTORY=$HOST_MOUNT_PATH/$CONTAINER_NAME/$(basename $SAVE_DIRECTORY)
 HOST_LOG_DIRECTORY=$HOST_MOUNT_PATH/$CONTAINER_NAME/$(basename $LOG_DIRECTORY)
+HOST_CONFIG_DIRECTORY=$HOST_MOUNT_PATH/$CONTAINER_NAME/
 
 mkdir -p "$HOST_SAVE_DIRECTORY"
 mkdir -p "$HOST_LOG_DIRECTORY"
+mkdir -p "$HOST_CONFIG_DIRECTORY"
+
+# Copy the configuration file to the host config directory if it doesn't already exist
+if [ ! -f "$HOST_CONFIG_DIRECTORY/$(basename $CONFIG_PATH)" ]; then
+  cp "$CONFIG_PATH" "$HOST_CONFIG_DIRECTORY/$(basename $CONFIG_PATH)"
+fi
 
 # Pull the specified image from the registry
 docker pull $CONTAINER_IMAGE
@@ -37,7 +44,7 @@ docker run -d \
        -p $SERVER_PORT:$SERVER_PORT/udp \
        -v $HOST_SAVE_DIRECTORY:$SAVE_DIRECTORY \
        -v $HOST_LOG_DIRECTORY:$LOG_DIRECTORY \
-       -v $PWD/$(basename $CONFIG_PATH):$CONFIG_PATH \
+       -v $HOST_CONFIG_DIRECTORY/$(basename $CONFIG_PATH):$CONFIG_PATH \
        --env-file .env \
        --restart unless-stopped \
        $CONTAINER_IMAGE
