@@ -5,7 +5,7 @@ on:
     branches:
       - main
     paths:
-      - 'utils/steamcmd/Dockerfile'
+      - 'baseimages/steamcmd/Dockerfile'
   workflow_dispatch:
 
 env:
@@ -49,8 +49,8 @@ jobs:
       - name: Build and push
         uses: docker/build-push-action@v6
         with:
-          context: utils/steamcmd
-          file: utils/steamcmd/Dockerfile
+          context: baseimages/steamcmd
+          file: baseimages/steamcmd/Dockerfile
           push: true
           tags: |
             ${{ vars.CI_CD_REGISTRY }}/${{ env.IMAGE_NAME }}:latest
