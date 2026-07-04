@@ -7,11 +7,6 @@ on:
     paths:
       - 'servers/valheim/Dockerfile'
   workflow_dispatch:
-    inputs:
-      target_registry:
-        description: 'Target registry for the steamcmd image'
-        required: false
-        default: ''
 
 env:
   BASE_IMAGE: steamcmd:latest
