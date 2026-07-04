@@ -21,7 +21,8 @@
     "files": [
       "https://raw.githubusercontent.com/francislacroix/gameservers/main/servers/valheim/.env.sample",
       "https://raw.githubusercontent.com/francislacroix/gameservers/main/servers/valheim/Dockerfile",
-      "https://raw.githubusercontent.com/francislacroix/gameservers/main/servers/valheim/compose.yaml"
+      "https://raw.githubusercontent.com/francislacroix/gameservers/main/servers/valheim/entrypoint.sh",
+      "https://raw.githubusercontent.com/francislacroix/gameservers/main/servers/valheim/start_server.sh"
     ]
   }
 ]
