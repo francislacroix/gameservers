@@ -37,7 +37,7 @@ docker run -d \
        -p $SERVER_PORT:$SERVER_PORT/udp \
        -v $HOST_SAVE_DIRECTORY:$SAVE_DIRECTORY \
        -v $HOST_LOG_DIRECTORY:$LOG_DIRECTORY \
-       -v $PWD/$CONFIG_FILE:$CONFIG_PATH \
+       -v $PWD/$(basename $CONFIG_PATH):$CONFIG_PATH \
        --env-file .env \
        --restart unless-stopped \
        $CONTAINER_IMAGE
