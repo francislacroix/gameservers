@@ -2,16 +2,11 @@ ARG BASE_IMAGE=wine:latest
 
 FROM $BASE_IMAGE
 
-ARG BASE_SHARE="~/share/"
-ARG SAVE_DIRECTORY="${BASE_SHARE}/save"
-ARG LOG_DIRECTORY="${BASE_SHARE}/logs"
-ARG SERVER_PORT="15637"
-ARG SLOT_COUNT="16"
+# Copy the entrypoint script
+COPY entrypoint.sh entrypoint.sh
 
-ENV SAVE_DIRECTORY=${SAVE_DIRECTORY}
-ENV LOG_DIRECTORY=${LOG_DIRECTORY}
-ENV SERVER_PORT=${SERVER_PORT}
-ENV SLOT_COUNT=${SLOT_COUNT}
+# Make the entrypoint script executable
+RUN chmod +x entrypoint.sh
 
 # Create a directory for the server
 RUN mkdir -p /opt/enshrouded
@@ -30,23 +25,6 @@ RUN steamcmd +@sSteamCmdForcePlatformType windows +force_install_dir /opt/enshro
 
 # Set the working directory
 WORKDIR /opt/enshrouded
-
-# Create the shared folder
-RUN mkdir -p ~/${SAVE_DIRECTORY} && mkdir -p ~/${LOG_DIRECTORY}
-
-# Set the volume for saved content for persistent storage
-VOLUME ["${BASE_SHARE}"]
-
-# Copy the entrypoint script
-COPY entrypoint.sh entrypoint.sh
-
-# Make the entrypoint script executable
-USER root
-RUN chmod +x entrypoint.sh
-USER enshrouded
-
-# Expose the ports (N and N+1 are used for the server)
-EXPOSE ${SERVER_PORT}
 
 # Run the Enshrouded server
 ENTRYPOINT ["./entrypoint.sh"]
