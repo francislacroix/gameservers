@@ -31,7 +31,8 @@ mkdir -p "$HOST_LOG_DIRECTORY"
 mkdir -p "$HOST_CONFIG_DIRECTORY"
 
 # Copy the configuration file to the host config directory
-cp "./$(basename $CONFIG_PATH)" "$HOST_CONFIG_DIRECTORY/$(basename $CONFIG_PATH)"
+sudo cp "./$(basename $CONFIG_PATH)" "$HOST_CONFIG_DIRECTORY/$(basename $CONFIG_PATH)"
+sudo chown -R $USER:$USER "$HOST_CONFIG_DIRECTORY/$(basename $CONFIG_PATH)"
 
 # Pull the specified image from the registry
 docker pull $CONTAINER_IMAGE
