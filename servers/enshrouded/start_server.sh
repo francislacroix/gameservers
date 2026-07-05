@@ -30,10 +30,8 @@ mkdir -p "$HOST_SAVE_DIRECTORY"
 mkdir -p "$HOST_LOG_DIRECTORY"
 mkdir -p "$HOST_CONFIG_DIRECTORY"
 
-# Copy the configuration file to the host config directory if it doesn't already exist
-if [ ! -f "$HOST_CONFIG_DIRECTORY/$(basename $CONFIG_PATH)" ]; then
-  cp "$CONFIG_PATH" "$HOST_CONFIG_DIRECTORY/$(basename $CONFIG_PATH)"
-fi
+# Copy the configuration file to the host config directory
+cp "./$(basename $CONFIG_PATH)" "$HOST_CONFIG_DIRECTORY/$(basename $CONFIG_PATH)"
 
 # Pull the specified image from the registry
 docker pull $CONTAINER_IMAGE
