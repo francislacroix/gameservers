@@ -41,6 +41,7 @@ docker pull $CONTAINER_IMAGE
 docker run -d \
        --name $CONTAINER_NAME \
        -p $SERVER_PORT:$SERVER_PORT/udp \
+       -p $SERVER_PORT:$SERVER_PORT/tcp \
        -v $HOST_SAVE_DIRECTORY:$SAVE_DIRECTORY \
        -v $HOST_LOG_DIRECTORY:$LOG_DIRECTORY \
        -v $HOST_CONFIG_DIRECTORY/$(basename $CONFIG_PATH):$CONFIG_PATH \
