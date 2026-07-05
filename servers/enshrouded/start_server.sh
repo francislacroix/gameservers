@@ -30,9 +30,11 @@ mkdir -p "$HOST_SAVE_DIRECTORY"
 mkdir -p "$HOST_LOG_DIRECTORY"
 mkdir -p "$HOST_CONFIG_DIRECTORY"
 
+sudo chown -R 1001:1001 "$HOST_MOUNT_PATH/$CONTAINER_NAME"
+
 # Copy the configuration file to the host config directory
 sudo cp "./$(basename $CONFIG_PATH)" "$HOST_CONFIG_DIRECTORY/$(basename $CONFIG_PATH)"
-sudo chown -R $USER:$USER "$HOST_CONFIG_DIRECTORY/$(basename $CONFIG_PATH)"
+sudo chown -R 1001:1001 "$HOST_CONFIG_DIRECTORY/$(basename $CONFIG_PATH)"
 
 # Pull the specified image from the registry
 docker pull $CONTAINER_IMAGE

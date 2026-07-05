@@ -15,8 +15,9 @@ if [ -z "$SAVE_DIRECTORY" ]; then
   SAVE_DIRECTORY="/home/valheim/.config/unity3d/IronGate/Valheim"
 fi
 
-# Create the mount point directory if it doesn't exist
+# Create the mount point directory if it doesn't exist and give the valheim user ownership of it.
 mkdir -p "$HOST_MOUNT_PATH/$CONTAINER_NAME"
+sudo chown -R 1001:1001 "$HOST_MOUNT_PATH/$CONTAINER_NAME"
 
 # Pull the specified image from the registry
 docker pull $CONTAINER_IMAGE
