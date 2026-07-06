@@ -2,36 +2,46 @@
   {
     "server": "dragonwilds",
     "files": [
-      "https://raw.githubusercontent.com/francislacroix/gameservers/main/servers/dragonwilds/.env.sample",
-      "https://raw.githubusercontent.com/francislacroix/gameservers/main/servers/dragonwilds/DedicatedServer.ini",
-      "https://raw.githubusercontent.com/francislacroix/gameservers/main/servers/dragonwilds/Dockerfile",
-      "https://raw.githubusercontent.com/francislacroix/gameservers/main/servers/dragonwilds/start_server.sh"
+      "https://raw.githubusercontent.com/francislacroix/gameservers/new-server/terraria-vanilla/servers/dragonwilds/.env.sample",
+      "https://raw.githubusercontent.com/francislacroix/gameservers/new-server/terraria-vanilla/servers/dragonwilds/DedicatedServer.ini",
+      "https://raw.githubusercontent.com/francislacroix/gameservers/new-server/terraria-vanilla/servers/dragonwilds/Dockerfile",
+      "https://raw.githubusercontent.com/francislacroix/gameservers/new-server/terraria-vanilla/servers/dragonwilds/start_server.sh"
     ]
   },
   {
     "server": "enshrouded",
     "files": [
-      "https://raw.githubusercontent.com/francislacroix/gameservers/main/servers/enshrouded/.env.sample",
-      "https://raw.githubusercontent.com/francislacroix/gameservers/main/servers/enshrouded/Dockerfile",
-      "https://raw.githubusercontent.com/francislacroix/gameservers/main/servers/enshrouded/enshrouded_server.json",
-      "https://raw.githubusercontent.com/francislacroix/gameservers/main/servers/enshrouded/entrypoint.sh",
-      "https://raw.githubusercontent.com/francislacroix/gameservers/main/servers/enshrouded/start_server.sh"
+      "https://raw.githubusercontent.com/francislacroix/gameservers/new-server/terraria-vanilla/servers/enshrouded/.env.sample",
+      "https://raw.githubusercontent.com/francislacroix/gameservers/new-server/terraria-vanilla/servers/enshrouded/Dockerfile",
+      "https://raw.githubusercontent.com/francislacroix/gameservers/new-server/terraria-vanilla/servers/enshrouded/enshrouded_server.json",
+      "https://raw.githubusercontent.com/francislacroix/gameservers/new-server/terraria-vanilla/servers/enshrouded/entrypoint.sh",
+      "https://raw.githubusercontent.com/francislacroix/gameservers/new-server/terraria-vanilla/servers/enshrouded/start_server.sh"
     ]
   },
   {
     "server": "shared_files",
     "files": [
-      "https://raw.githubusercontent.com/francislacroix/gameservers/main/servers/shared_files/backup_server.sh",
-      "https://raw.githubusercontent.com/francislacroix/gameservers/main/servers/shared_files/stop_server.sh"
+      "https://raw.githubusercontent.com/francislacroix/gameservers/new-server/terraria-vanilla/servers/shared_files/backup_server.sh",
+      "https://raw.githubusercontent.com/francislacroix/gameservers/new-server/terraria-vanilla/servers/shared_files/stop_server.sh"
+    ]
+  },
+  {
+    "server": "terraria",
+    "files": [
+      "https://raw.githubusercontent.com/francislacroix/gameservers/new-server/terraria-vanilla/servers/terraria/.env.sample",
+      "https://raw.githubusercontent.com/francislacroix/gameservers/new-server/terraria-vanilla/servers/terraria/Dockerfile",
+      "https://raw.githubusercontent.com/francislacroix/gameservers/new-server/terraria-vanilla/servers/terraria/entrypoint.sh",
+      "https://raw.githubusercontent.com/francislacroix/gameservers/new-server/terraria-vanilla/servers/terraria/serverconfig.txt",
+      "https://raw.githubusercontent.com/francislacroix/gameservers/new-server/terraria-vanilla/servers/terraria/start_server.sh"
     ]
   },
   {
     "server": "valheim",
     "files": [
-      "https://raw.githubusercontent.com/francislacroix/gameservers/main/servers/valheim/.env.sample",
-      "https://raw.githubusercontent.com/francislacroix/gameservers/main/servers/valheim/Dockerfile",
-      "https://raw.githubusercontent.com/francislacroix/gameservers/main/servers/valheim/entrypoint.sh",
-      "https://raw.githubusercontent.com/francislacroix/gameservers/main/servers/valheim/start_server.sh"
+      "https://raw.githubusercontent.com/francislacroix/gameservers/new-server/terraria-vanilla/servers/valheim/.env.sample",
+      "https://raw.githubusercontent.com/francislacroix/gameservers/new-server/terraria-vanilla/servers/valheim/Dockerfile",
+      "https://raw.githubusercontent.com/francislacroix/gameservers/new-server/terraria-vanilla/servers/valheim/entrypoint.sh",
+      "https://raw.githubusercontent.com/francislacroix/gameservers/new-server/terraria-vanilla/servers/valheim/start_server.sh"
     ]
   }
 ]
