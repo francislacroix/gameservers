@@ -9,15 +9,22 @@ else
   source ./.env
 fi
 
-# Create the mount point directory if it doesn't exist and give the dragonwilds (1001) user ownership of the directory.
+# Container paths
+SAVE_DIRECTORY=/opt/dragonwildsserver/RSDragonwilds/Saved
+RELATIVE_CONFIG_PATH=Config/LinuxServer/DedicatedServer.ini
+CONFIG_DIRECTORY=$(dirname "$RELATIVE_CONFIG_PATH")
+
+# Create the mount point directory and config directory if they don't exist and 
 HOST_MOUNT_DIRECTORY=$HOST_MOUNT_PATH/$CONTAINER_NAME/
 
 sudo mkdir -p "$HOST_MOUNT_DIRECTORY"
-sudo chown -R 1001:1001 "$HOST_MOUNT_DIRECTORY"
+sudo mkdir -p "$HOST_MOUNT_DIRECTORY/$CONFIG_DIRECTORY"
 
-# Copy the configuration file to the root of the host directory and make the dragonwilds (1001) user the owner of the file.
-sudo cp "./$(basename $CONFIG_PATH)" "$HOST_MOUNT_DIRECTORY/$(basename $CONFIG_PATH)"
-sudo chown -R 1001:1001 "$HOST_MOUNT_DIRECTORY/$(basename $CONFIG_PATH)"
+# Copy the latest configuration file
+sudo cp "./$(basename $RELATIVE_CONFIG_PATH)" "$HOST_MOUNT_DIRECTORY/$RELATIVE_CONFIG_PATH"
+
+# Make the dragonwilds (1001) user the owner of the HOST_MOUNT_DIRECTORY and everything inside it.
+sudo chown -R 1001:1001 "$HOST_MOUNT_DIRECTORY"
 
 # Pull the specified image from the registry
 docker pull $CONTAINER_IMAGE
@@ -27,8 +34,7 @@ docker run -d \
        --name $CONTAINER_NAME \
        -p $PORT_RANGE:$PORT_RANGE/udp \
        -p $PORT_RANGE:$PORT_RANGE/tcp \
-       -v $HOST_MOUNT_DIRECTORY:/opt/dragonwildsserver/RSDragonwilds/Saved \
-       -v $HOST_MOUNT_DIRECTORY/$(basename $CONFIG_PATH):$CONFIG_PATH \
+       -v $HOST_MOUNT_DIRECTORY:$SAVE_DIRECTORY \
        --env-file .env \
        --restart unless-stopped \
        $CONTAINER_IMAGE
