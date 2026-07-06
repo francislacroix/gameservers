@@ -5,7 +5,6 @@
       "https://raw.githubusercontent.com/francislacroix/gameservers/dragonwildscleanup/servers/dragonwilds/.env.sample",
       "https://raw.githubusercontent.com/francislacroix/gameservers/dragonwildscleanup/servers/dragonwilds/DedicatedServer.ini",
       "https://raw.githubusercontent.com/francislacroix/gameservers/dragonwildscleanup/servers/dragonwilds/Dockerfile",
-      "https://raw.githubusercontent.com/francislacroix/gameservers/dragonwildscleanup/servers/dragonwilds/entrypoint.sh",
       "https://raw.githubusercontent.com/francislacroix/gameservers/dragonwildscleanup/servers/dragonwilds/start_server.sh"
     ]
   },
