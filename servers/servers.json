@@ -5,8 +5,7 @@
       "https://raw.githubusercontent.com/francislacroix/gameservers/dragonwildscleanup/servers/dragonwilds/.env.sample",
       "https://raw.githubusercontent.com/francislacroix/gameservers/dragonwildscleanup/servers/dragonwilds/DedicatedServer.ini",
       "https://raw.githubusercontent.com/francislacroix/gameservers/dragonwildscleanup/servers/dragonwilds/Dockerfile",
-      "https://raw.githubusercontent.com/francislacroix/gameservers/dragonwildscleanup/servers/dragonwilds/start_server.sh",
-      "https://raw.githubusercontent.com/francislacroix/gameservers/dragonwildscleanup/servers/dragonwilds/stop_server.sh"
+      "https://raw.githubusercontent.com/francislacroix/gameservers/dragonwildscleanup/servers/dragonwilds/start_server.sh"
     ]
   },
   {
@@ -16,8 +15,14 @@
       "https://raw.githubusercontent.com/francislacroix/gameservers/dragonwildscleanup/servers/enshrouded/Dockerfile",
       "https://raw.githubusercontent.com/francislacroix/gameservers/dragonwildscleanup/servers/enshrouded/enshrouded_server.json",
       "https://raw.githubusercontent.com/francislacroix/gameservers/dragonwildscleanup/servers/enshrouded/entrypoint.sh",
-      "https://raw.githubusercontent.com/francislacroix/gameservers/dragonwildscleanup/servers/enshrouded/start_server.sh",
-      "https://raw.githubusercontent.com/francislacroix/gameservers/dragonwildscleanup/servers/enshrouded/stop_server.sh"
+      "https://raw.githubusercontent.com/francislacroix/gameservers/dragonwildscleanup/servers/enshrouded/start_server.sh"
+    ]
+  },
+  {
+    "server": "shared_files",
+    "files": [
+      "https://raw.githubusercontent.com/francislacroix/gameservers/dragonwildscleanup/servers/shared_files/backup_server.sh",
+      "https://raw.githubusercontent.com/francislacroix/gameservers/dragonwildscleanup/servers/shared_files/stop_server.sh"
     ]
   },
   {
@@ -26,8 +31,7 @@
       "https://raw.githubusercontent.com/francislacroix/gameservers/dragonwildscleanup/servers/valheim/.env.sample",
       "https://raw.githubusercontent.com/francislacroix/gameservers/dragonwildscleanup/servers/valheim/Dockerfile",
       "https://raw.githubusercontent.com/francislacroix/gameservers/dragonwildscleanup/servers/valheim/entrypoint.sh",
-      "https://raw.githubusercontent.com/francislacroix/gameservers/dragonwildscleanup/servers/valheim/start_server.sh",
-      "https://raw.githubusercontent.com/francislacroix/gameservers/dragonwildscleanup/servers/valheim/stop_server.sh"
+      "https://raw.githubusercontent.com/francislacroix/gameservers/dragonwildscleanup/servers/valheim/start_server.sh"
     ]
   }
 ]
