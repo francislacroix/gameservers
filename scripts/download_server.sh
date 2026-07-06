@@ -46,3 +46,18 @@ for file_url in "${server_files[@]}"; do
         curl -fsSL -O "$file_url"
     fi
 done
+
+# Find the shared_files directory and copy the files to the server type directory
+mapfile -t shared_files < <(
+    jq -r '.[] | select(.server == "shared_files") | .files[]' servers.json
+)
+
+if [[ ${#shared_files[@]} -eq 0 ]]; then
+    echo "Error: No shared files found in servers.json." >&2
+    exit 1
+fi
+
+# Download each shared file listed in servers.json
+for file_url in "${shared_files[@]}"; do
+    curl -fsSL -O "$file_url"
+done
