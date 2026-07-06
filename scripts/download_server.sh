@@ -46,8 +46,3 @@ for file_url in "${server_files[@]}"; do
         curl -fsSL -O "$file_url"
     fi
 done
-
-# Copy the downloaded .env.sample file to .env
-if [[ -f ./.env.sample ]]; then
-    cp ./.env.sample ./.env
-fi
