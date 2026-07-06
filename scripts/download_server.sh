@@ -61,3 +61,10 @@ fi
 for file_url in "${shared_files[@]}"; do
     curl -fsSL -O "$file_url"
 done
+
+# For each ".sh" file in the server type directory, make it executable
+for script in *.sh; do
+    if [[ -f "$script" ]]; then
+        chmod +x "$script"
+    fi
+done

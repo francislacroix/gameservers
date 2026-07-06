@@ -14,7 +14,7 @@ while getopts ":t:" opt; do
 done
 
 # Validate that the server has been downloaded and a .env file exists for the server type.
-if [[ ! -f "servers/$servertype" ]]; then
+if [[ ! -d "servers/$servertype" ]]; then
     echo "Error: servers/$servertype not found. Download and configure the server." >&2
     exit 1
 fi
