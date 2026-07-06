@@ -2,28 +2,30 @@
   {
     "server": "dragonwilds",
     "files": [
-      "https://raw.githubusercontent.com/francislacroix/gameservers/main/servers/dragonwilds/.env.sample",
-      "https://raw.githubusercontent.com/francislacroix/gameservers/main/servers/dragonwilds/Dockerfile",
-      "https://raw.githubusercontent.com/francislacroix/gameservers/main/servers/dragonwilds/compose.yaml"
+      "https://raw.githubusercontent.com/francislacroix/gameservers/dragonwildscleanup/servers/dragonwilds/.env.sample",
+      "https://raw.githubusercontent.com/francislacroix/gameservers/dragonwildscleanup/servers/dragonwilds/DedicatedServer.ini",
+      "https://raw.githubusercontent.com/francislacroix/gameservers/dragonwildscleanup/servers/dragonwilds/Dockerfile",
+      "https://raw.githubusercontent.com/francislacroix/gameservers/dragonwildscleanup/servers/dragonwilds/entrypoint.sh",
+      "https://raw.githubusercontent.com/francislacroix/gameservers/dragonwildscleanup/servers/dragonwilds/start_server.sh"
     ]
   },
   {
     "server": "enshrouded",
     "files": [
-      "https://raw.githubusercontent.com/francislacroix/gameservers/main/servers/enshrouded/.env.sample",
-      "https://raw.githubusercontent.com/francislacroix/gameservers/main/servers/enshrouded/Dockerfile",
-      "https://raw.githubusercontent.com/francislacroix/gameservers/main/servers/enshrouded/enshrouded_server.json",
-      "https://raw.githubusercontent.com/francislacroix/gameservers/main/servers/enshrouded/entrypoint.sh",
-      "https://raw.githubusercontent.com/francislacroix/gameservers/main/servers/enshrouded/start_server.sh"
+      "https://raw.githubusercontent.com/francislacroix/gameservers/dragonwildscleanup/servers/enshrouded/.env.sample",
+      "https://raw.githubusercontent.com/francislacroix/gameservers/dragonwildscleanup/servers/enshrouded/Dockerfile",
+      "https://raw.githubusercontent.com/francislacroix/gameservers/dragonwildscleanup/servers/enshrouded/enshrouded_server.json",
+      "https://raw.githubusercontent.com/francislacroix/gameservers/dragonwildscleanup/servers/enshrouded/entrypoint.sh",
+      "https://raw.githubusercontent.com/francislacroix/gameservers/dragonwildscleanup/servers/enshrouded/start_server.sh"
     ]
   },
   {
     "server": "valheim",
     "files": [
-      "https://raw.githubusercontent.com/francislacroix/gameservers/main/servers/valheim/.env.sample",
-      "https://raw.githubusercontent.com/francislacroix/gameservers/main/servers/valheim/Dockerfile",
-      "https://raw.githubusercontent.com/francislacroix/gameservers/main/servers/valheim/entrypoint.sh",
-      "https://raw.githubusercontent.com/francislacroix/gameservers/main/servers/valheim/start_server.sh"
+      "https://raw.githubusercontent.com/francislacroix/gameservers/dragonwildscleanup/servers/valheim/.env.sample",
+      "https://raw.githubusercontent.com/francislacroix/gameservers/dragonwildscleanup/servers/valheim/Dockerfile",
+      "https://raw.githubusercontent.com/francislacroix/gameservers/dragonwildscleanup/servers/valheim/entrypoint.sh",
+      "https://raw.githubusercontent.com/francislacroix/gameservers/dragonwildscleanup/servers/valheim/start_server.sh"
     ]
   }
 ]
