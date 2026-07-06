@@ -47,7 +47,24 @@ for file_url in "${server_files[@]}"; do
     fi
 done
 
-# Copy the downloaded .env.sample file to .env
-if [[ -f ./.env.sample ]]; then
-    cp ./.env.sample ./.env
+# Find the shared_files directory and copy the files to the server type directory
+mapfile -t shared_files < <(
+    jq -r '.[] | select(.server == "shared_files") | .files[]' servers.json
+)
+
+if [[ ${#shared_files[@]} -eq 0 ]]; then
+    echo "Error: No shared files found in servers.json." >&2
+    exit 1
 fi
+
+# Download each shared file listed in servers.json
+for file_url in "${shared_files[@]}"; do
+    curl -fsSL -O "$file_url"
+done
+
+# For each ".sh" file in the server type directory, make it executable
+for script in *.sh; do
+    if [[ -f "$script" ]]; then
+        chmod +x "$script"
+    fi
+done
