@@ -5,12 +5,6 @@ FROM $BASE_IMAGE
 # Install dependencies
 RUN apt-get update && apt-get install -y libatomic1 libpulse-dev libc6
 
-# Copy the entrypoint script
-COPY entrypoint.sh entrypoint.sh
-
-# Make the entrypoint script executable
-RUN chmod +x entrypoint.sh
-
 # Create a directory for the server
 RUN mkdir -p /opt/valheim
 
@@ -29,8 +23,11 @@ RUN steamcmd +force_install_dir /opt/valheim +login anonymous +app_update 896660
 # Set the working directory
 WORKDIR /opt/valheim
 
-# Make sure the server executable is executable
-RUN chmod +x start_server.sh
+# Copy the entrypoint script
+COPY entrypoint.sh entrypoint.sh
+
+# Make the entrypoint script and server executable
+RUN chmod +x entrypoint.sh start_server.sh
 
 # Run the Valheim server
 ENTRYPOINT ["./entrypoint.sh"]
