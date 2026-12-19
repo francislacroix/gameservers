@@ -19,6 +19,15 @@
     ]
   },
   {
+    "server": "minecraft",
+    "files": [
+      "https://raw.githubusercontent.com/francislacroix/gameservers/new-server/terraria-vanilla/servers/minecraft/.env.sample",
+      "https://raw.githubusercontent.com/francislacroix/gameservers/new-server/terraria-vanilla/servers/minecraft/Dockerfile",
+      "https://raw.githubusercontent.com/francislacroix/gameservers/new-server/terraria-vanilla/servers/minecraft/entrypoint.sh",
+      "https://raw.githubusercontent.com/francislacroix/gameservers/new-server/terraria-vanilla/servers/minecraft/start_server.sh"
+    ]
+  },
+  {
     "server": "shared_files",
     "files": [
       "https://raw.githubusercontent.com/francislacroix/gameservers/new-server/terraria-vanilla/servers/shared_files/backup_server.sh",
