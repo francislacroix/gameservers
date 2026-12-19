@@ -2,6 +2,8 @@ ARG BASE_IMAGE=ubuntu:24.04
 
 FROM $BASE_IMAGE
 
+ARG SERVER_VERSION=LATEST
+
 # Install dependencies for the Minecraft server
 RUN apt-get update \
     && apt-get install -y --no-install-recommends ca-certificates curl jq openjdk-21-jre-headless \
