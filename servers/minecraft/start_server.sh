@@ -15,7 +15,7 @@ DATA_PATH="${DATA_PATH:-/opt/minecraft/data}"
 HOST_MOUNT_PATH="${HOST_MOUNT_PATH:-/gameservermounts}"
 HOST_DATA_DIRECTORY="$HOST_MOUNT_PATH/$CONTAINER_NAME/data"
 
-mkdir -p "$HOST_DATA_DIRECTORY"
+sudo mkdir -p "$HOST_DATA_DIRECTORY"
 sudo chown -R 1001:1001 "$HOST_MOUNT_PATH/$CONTAINER_NAME"
 
 docker pull "$CONTAINER_IMAGE"
